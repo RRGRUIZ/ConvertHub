@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConvertHub - Conversor de Documentos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">Convert<span>Hub</span></h1>
+            <p class="tagline">Conversión de documentos simple y rápida</p>
+        </header>
+
+        <!-- Paso 1: Seleccionar formato de origen -->
+        <section class="step active" id="step1">
+            <h2 class="step-title">1. Selecciona el formato de origen</h2>
+            <div class="format-grid" id="sourceFormats">
+                <!-- Los formatos se generarán con JavaScript -->
+            </div>
+        </section>
+
+        <!-- Paso 2: Seleccionar formato de destino -->
+        <section class="step" id="step2">
+            <h2 class="step-title">2. Selecciona el formato de destino</h2>
+            <div class="format-grid" id="targetFormats">
+                <!-- Los formatos se generarán con JavaScript -->
+            </div>
+            <button class="back-btn" id="backToStep1">← Volver</button>
+        </section>
+
+        <!-- Paso 3: Subir archivo -->
+        <section class="step" id="step3">
+            <h2 class="step-title">3. Sube tu archivo</h2>
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </div>
+                <p class="upload-text">Arrastra y suelta tu archivo aquí</p>
+                <p class="upload-or">o</p>
+                <button class="upload-btn" id="browseBtn">Seleccionar archivo</button>
+                <input type="file" id="fileInput" hidden>
+                <p class="file-info" id="fileInfo"></p>
+            </div>
+            <button class="back-btn" id="backToStep2">← Volver</button>
+        </section>
+
+        <!-- Paso 4: Procesando -->
+        <section class="step" id="step4">
+            <h2 class="step-title">Convirtiendo...</h2>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">0%</p>
+            </div>
+            <div class="conversion-details">
+                <p id="conversionInfo"></p>
+            </div>
+        </section>
+
+        <!-- Paso 5: Descarga -->
+        <section class="step" id="step5">
+            <div class="success-icon">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            </div>
+            <h2 class="step-title">¡Conversión completada!</h2>
+            <p class="success-message">Tu archivo está listo para descargar</p>
+            <button class="download-btn" id="downloadBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Descargar archivo
+            </button>
+            <button class="convert-again-btn" id="convertAgainBtn">Convertir otro archivo</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
